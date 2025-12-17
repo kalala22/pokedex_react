@@ -1,10 +1,18 @@
-export default function InputSearch() {
+export default function InputSearch({
+  search,
+  setSearch,
+}: {
+  search: string;
+  setSearch: React.Dispatch<React.SetStateAction<string>>;
+}) {
   return (
-    <div className="my-5 ml-5">
-      <div className="flex items-center">
+    <div className="my-5 w-full">
+      <div className="flex items-center ">
         <input
           type="text"
           placeholder="Search Pokémon..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
           className=" bg-gray-200 input input-ghost w-full max-w-xs focus:outline-none"
         />
         <button className=" w-12 h-10 bg-blue-600 ml-1 text-white rounded items-center flex justify-center">
