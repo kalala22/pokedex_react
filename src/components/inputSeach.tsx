@@ -1,11 +1,11 @@
 export default function InputSearch() {
   return (
-    <div className="mt-5 ml-5">
+    <div className="my-5 ml-5">
       <div className="flex items-center">
         <input
           type="text"
           placeholder="Search Pokémon..."
-          className=" bg-gray-200 input input-ghost w-full max-w-xs"
+          className=" bg-gray-200 input input-ghost w-full max-w-xs focus:outline-none"
         />
         <button className=" w-12 h-10 bg-blue-600 ml-1 text-white rounded items-center flex justify-center">
           <svg
