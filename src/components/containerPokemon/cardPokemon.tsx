@@ -1,5 +1,5 @@
 import type { Pokemon } from "../../types";
-
+import { useNavigate } from "react-router-dom";
 const typeColors: Record<string, string> = {
   grass: "bg-green-100 border-green-500",
   fire: "bg-orange-100 border-orange-500",
@@ -21,15 +21,22 @@ const typeColors: Record<string, string> = {
 };
 
 export default function CardPokemon({ pokemon }: { pokemon: Pokemon }) {
+  const navigate = useNavigate();
+
   const mainType = pokemon.types[0].type.name;
   const colorClass = typeColors[mainType] || typeColors.default;
 
   const imageSrc =
     pokemon.sprites.other?.["official-artwork"].front_default ||
     pokemon.sprites.front_default;
+
+  const handleClick = () => {
+    navigate(`/pokemon/${pokemon.id}`);
+  };
   return (
-    <div className="w-1/2 p-2">
+    <div className="w-1/2 p-2 font-montserrat">
       <div
+        onClick={handleClick}
         className={`flex flex-col justify-between items-center border h-72 rounded-2xl shadow-md transition-transform hover:scale-105 cursor-pointer p-4 ${colorClass}`}
       >
         <span className="self-end text-xs font-bold opacity-60">

@@ -6,7 +6,7 @@ export default function InputSearch({
   setSearch: React.Dispatch<React.SetStateAction<string>>;
 }) {
   return (
-    <div className="my-5 w-full">
+    <div className="my-5 w-full font-montserrat">
       <div className="flex items-center ">
         <input
           type="text"

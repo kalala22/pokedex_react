@@ -11,7 +11,7 @@ export default function ContainerPokemon({ search }: { search: string }) {
       try {
         // 1. On récupère la liste des 151 premiers
         const response = await fetch(
-          "https://pokeapi.co/api/v2/pokemon?limit=200"
+          "https://pokeapi.co/api/v2/pokemon?limit=500"
         );
         const data = await response.json();
 
@@ -41,7 +41,11 @@ export default function ContainerPokemon({ search }: { search: string }) {
   }, []);
 
   if (loading) {
-    return <div className="text-center p-10">Chargement des Pokémon...</div>;
+    return (
+      <div className="flex justify-center items-center">
+        <div className="loading loading-bars loading-xl"></div>
+      </div>
+    );
   }
 
   return (
